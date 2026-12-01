@@ -1,9 +1,14 @@
-name: Build & Deploy to Shared Hosting
+name: Build & Deploy to VPS
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
@@ -30,11 +35,15 @@ jobs:
           mkdir -p ~/.ssh
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts 2>/dev/null
+          echo "${{ vars.SSH_KNOWN_HOSTS }}" >> ~/.ssh/known_hosts
 
       - name: Deploy via rsync over SSH
         run: |
-          rsync -rlgoDzvc -i --delete \
-            --exclude='.htaccess' \
-            -e "ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
-            out/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/u759881874/domains/ateliedeimpressao.com.br/public_html/
+          for i in 1 2 3; do
+            rsync -rlDzc -i --delete --chmod=D755,F644 \
+              -e "ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key -o ConnectTimeout=30 -o ServerAliveInterval=15" \
+              out/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/var/www/atelie/site/ && exit 0
+            echo "rsync falhou (tentativa $i), tentando de novo..."
+            sleep 10
+          done
+          exit 1
