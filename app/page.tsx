@@ -13,10 +13,12 @@ import { Footer } from "@/components/Footer";
 import { InlineCalculator } from "@/components/InlineCalculator";
 import { FloatingCTA } from "@/components/FloatingCTA";
 import { PageCalculatorProvider } from "@/components/PageCalculatorProvider";
+import { StructuredData } from "@/components/StructuredData";
 
 export default function Home() {
   return (
     <PageCalculatorProvider>
+      <StructuredData />
       <main className="min-h-screen bg-white">
         <Header />
         <Hero />

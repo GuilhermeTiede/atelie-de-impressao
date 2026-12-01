@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Hanken_Grotesk, Jost } from "next/font/google";
 import "./globals.css";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const hankenGrotesk = Hanken_Grotesk({
   variable: "--font-hanken",
@@ -32,6 +33,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   title: "Papel de Parede Personalizado RJ | Calcule o Preço Online | aSuperfície",
   description:
     "Papel de parede personalizado no Rio de Janeiro. Calcule o preço online em 30 segundos, escolha o material e finalize pelo WhatsApp. Impressão premium com instalação.",
@@ -52,6 +55,9 @@ export const metadata: Metadata = {
       "Papel de parede personalizado no Rio de Janeiro. Calcule o preço em 30 segundos, escolha o material e finalize pelo WhatsApp. Impressão premium com instalação.",
     type: "website",
     locale: "pt_BR",
+    url: "/",
+    siteName: SITE_NAME,
+    images: [{ url: "/bloco-inicial.webp", alt: "Ateliê de Impressão aSuperficie" }],
   },
   icons: {
     icon: [
