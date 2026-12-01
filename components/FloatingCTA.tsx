@@ -1,10 +1,15 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Calculator, MessageCircle } from "lucide-react";
+import { Calculator } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCalculator } from "@/components/CalculatorContext";
 import { trackWhatsAppClick } from "@/lib/analytics";
+import { WhatsappIcon } from "@/components/WhatsappIcon";
+
+// Link do formulário "Botão WhatsApp — site Ateliê de Impressão" no Hub: redireciona
+// ao wa.me com a mensagem e o código que marca o lead como vindo deste site.
+const WHATSAPP_URL = "https://hub.asuperficie.com.br/f/50991072f73c6747620a/whatsapp";
 
 export function FloatingCTA() {
   const { openCalculator, isOpen } = useCalculator();
@@ -32,14 +37,14 @@ export function FloatingCTA() {
           className="fixed bottom-6 right-6 z-50 flex flex-col gap-3"
         >
           <a
-            href="https://wa.me/5521994408290?text=Ol%C3%A1!%20Quero%20fazer%20um%20papel%20de%20parede%20personalizado.%20Podem%20me%20ajudar%3F"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppClick("floating_cta", "direct")}
-            className="bg-green-600 text-white p-4 flex items-center justify-center shadow-2xl hover:bg-green-700 transition-colors rounded-full"
+            className="bg-[#25D366] text-white p-4 flex items-center justify-center shadow-2xl hover:bg-[#1ebe5b] transition-colors rounded-full"
             aria-label="Fale pelo WhatsApp"
           >
-            <MessageCircle className="w-6 h-6" />
+            <WhatsappIcon className="w-6 h-6" />
           </a>
           <button
             onClick={() => openCalculator("floating_cta")}
