@@ -1,5 +1,6 @@
 // Dados públicos do Ateliê usados em metadados, sitemap, robots e JSON-LD.
-// O Ateliê é a extensão da aSuperficie para criadores, artistas e arquitetos.
+// O Ateliê é a extensão da aSuperficie para imprimir a arte do próprio cliente:
+// atende do cliente final (a própria estampa) a arquitetos, artistas e criadores.
 export const SITE_URL = "https://ateliedeimpressao.com.br";
 
 export const SITE_NAME = "Ateliê de Impressão";

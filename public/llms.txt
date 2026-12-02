@@ -1,6 +1,6 @@
 # Ateliê de Impressão (aSuperficie)
 
-> Ateliê de impressão de grande formato da aSuperficie, em Niterói (RJ), que atende todo o Brasil. Feito para arquitetos, designers de interiores, artistas e criadores: papel de parede sob medida, murais panorâmicos, canvas, gravuras, posters e adesivos, com consultoria técnica de arquivo, cor e material antes de imprimir.
+> Ateliê de impressão de grande formato da aSuperficie, em Niterói (RJ), que atende todo o Brasil. Feito para quem quer imprimir a própria arte, foto ou estampa, do cliente final a arquitetos, designers de interiores e artistas: papel de parede sob medida, murais panorâmicos, canvas, gravuras, posters e adesivos, com consultoria técnica de arquivo, cor e material antes de imprimir.
 
 ## O que fazemos
 
@@ -14,6 +14,7 @@
 
 ## Para quem
 
+- Quem quer papel de parede, quadro ou adesivo com a própria estampa ou foto, em vez de escolher uma do catálogo.
 - Arquitetos e designers de interiores que especificam papel de parede e revestimentos em projetos residenciais e comerciais.
 - Artistas, ilustradores e fotógrafos que querem reproduzir obras em grande formato com fidelidade de cor.
 - Lojas, marcas e projetos corporativos com grandes metragens e prazo coordenado com a obra.

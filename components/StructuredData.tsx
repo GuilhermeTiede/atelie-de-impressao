@@ -20,7 +20,7 @@ const graph = {
       name: SITE_NAME,
       alternateName: `${SITE_NAME} | ${PARENT_BRAND.name} art print`,
       description:
-        "Ateliê de impressão de grande formato da aSuperficie para arquitetos, designers, artistas e criadores: papel de parede sob medida, murais, canvas, gravuras, posters e adesivos, com consultoria técnica de arquivo, cor e material.",
+        "Ateliê de impressão de grande formato da aSuperficie para quem quer imprimir a própria arte, foto ou estampa, do cliente final a arquitetos, designers e artistas: papel de parede sob medida, murais, canvas, gravuras, posters e adesivos, com consultoria técnica de arquivo, cor e material.",
       url: `${SITE_URL}/`,
       image: `${SITE_URL}/bloco-inicial.webp`,
       logo: `${SITE_URL}/icons/icon-artprint.png`,
@@ -51,7 +51,8 @@ const graph = {
       ],
       audience: {
         "@type": "Audience",
-        audienceType: "Arquitetos, designers de interiores, artistas e criadores",
+        audienceType:
+          "Clientes finais que querem imprimir a própria estampa, arquitetos, designers de interiores, artistas e criadores",
       },
       contactPoint: {
         "@type": "ContactPoint",
